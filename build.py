@@ -347,8 +347,12 @@ headerbar .subtitle {{
 
 /* Window controls: XP squares with a white rim, bevel and bold glyphs */
 headerbar button.titlebutton,
+headerbar.default-decoration button.titlebutton,
 .titlebar button.titlebutton,
-windowcontrols > button {{
+.default-decoration.titlebar:not(headerbar) button.titlebutton,
+window.background.chromium headerbar.titlebar button.titlebutton,
+windowcontrols > button,
+headerbar.default-decoration windowcontrols > button {{
   min-width: 21px;
   min-height: 21px;
   padding: 0;
@@ -362,27 +366,37 @@ windowcontrols > button {{
   -gtk-icon-shadow: 1px 0 {btn_fg};
 }}
 
-windowcontrols > button > image {{
+windowcontrols > button > image,
+windowcontrols > button:hover > image,
+windowcontrols > button:active > image {{
   background: none;
+  border-radius: 3px;
   box-shadow: none;
   color: inherit;
 }}
 
 headerbar button.titlebutton:hover,
+headerbar.default-decoration button.titlebutton:hover,
 .titlebar button.titlebutton:hover,
+window.background.chromium headerbar.titlebar button.titlebutton:hover,
 windowcontrols > button:hover {{
   background-image: linear-gradient(135deg, shade({btn_top}, 1.12), shade({btn_bot}, 1.12) 70%, {btn_bot});
+  box-shadow: inset 1px 1px rgba(255, 255, 255, 0.45), inset -1px -1px rgba(0, 0, 0, 0.25);
 }}
 
 headerbar button.titlebutton:active,
+headerbar.default-decoration button.titlebutton:active,
 .titlebar button.titlebutton:active,
+window.background.chromium headerbar.titlebar button.titlebutton:active,
 windowcontrols > button:active {{
   background-image: linear-gradient(135deg, shade({btn_bot}, 0.85), {btn_bot});
   box-shadow: inset 1px 1px rgba(0, 0, 0, 0.3);
 }}
 
 headerbar button.titlebutton.close,
+headerbar.default-decoration button.titlebutton.close,
 .titlebar button.titlebutton.close,
+window.background.chromium headerbar.titlebar button.titlebutton.close,
 windowcontrols > button.close {{
   background-color: #c8401c;
   background-image: linear-gradient(135deg, #f0906c, #d4461f 70%, #b5340f);
@@ -391,13 +405,17 @@ windowcontrols > button.close {{
 }}
 
 headerbar button.titlebutton.close:hover,
+headerbar.default-decoration button.titlebutton.close:hover,
 .titlebar button.titlebutton.close:hover,
+window.background.chromium headerbar.titlebar button.titlebutton.close:hover,
 windowcontrols > button.close:hover {{
   background-image: linear-gradient(135deg, #ffab88, #e5552a 70%, #c43d15);
 }}
 
 headerbar button.titlebutton.close:active,
+headerbar.default-decoration button.titlebutton.close:active,
 .titlebar button.titlebutton.close:active,
+window.background.chromium headerbar.titlebar button.titlebutton.close:active,
 windowcontrols > button.close:active {{
   background-image: linear-gradient(135deg, #a52c0c, #d4461f);
   box-shadow: inset 1px 1px rgba(0, 0, 0, 0.3);
