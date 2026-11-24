@@ -32,12 +32,25 @@ MODES = {
         adw_colors="""
 @define-color window_bg_color #161616;
 @define-color window_fg_color #eeeeee;
+@define-color window_backdrop_color #161616;
+@define-color window_backdrop_fg_color #999999;
 @define-color view_bg_color #0c0c0c;
 @define-color view_fg_color #eeeeee;
+@define-color view_backdrop_color #0c0c0c;
+@define-color view_backdrop_fg_color #999999;
 @define-color sidebar_bg_color #1c1c1c;
+@define-color sidebar_backdrop_color #181818;
+@define-color secondary_sidebar_bg_color #181818;
+@define-color secondary_sidebar_backdrop_color #161616;
 @define-color card_bg_color rgba(255, 255, 255, 0.06);
+@define-color card_fg_color #eeeeee;
+@define-color card_backdrop_color rgba(255, 255, 255, 0.04);
+@define-color card_backdrop_fg_color #999999;
 @define-color dialog_bg_color #1c1c1c;
 @define-color popover_bg_color #1c1c1c;
+@define-color popover_fg_color #eeeeee;
+@define-color thumbnail_bg_color #1c1c1c;
+@define-color thumbnail_fg_color #eeeeee;
 """),
 }
 
@@ -561,6 +574,7 @@ def build(key, v, mode):
         "gtk-4.0/gtk.css": GTK4_CSS,
         "gtk-4.0/gtk-dark.css": GTK4_CSS,
         "gtk-4.0/libadwaita.css": LIBADWAITA_CSS,
+        "gtk-4.0/.libadwaita": "",
     }
     for rel, template in files.items():
         path = root / rel

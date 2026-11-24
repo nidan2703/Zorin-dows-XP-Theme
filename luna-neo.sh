@@ -32,6 +32,20 @@ icon_theme_installed() {
     return 1
 }
 
+# Older versions wrote ~/.config/gtk-4.0/gtk.css, which overrides gtk-theme at
+# user priority and keeps X11 window frames (mutter-x11-frames) stuck on the old
+# variant when switching themes. Zorin's libadwaita loads gtk-4.0/gtk.css
+# directly once gtk-4.0/.libadwaita is present.
+clean_legacy_gtk4_css() {
+    if [ -f "$STATE_DIR/gtk4-gtk.css.orig" ]; then
+        mv "$STATE_DIR/gtk4-gtk.css.orig" "$GTK4_CSS"
+        pkill -HUP -f /usr/libexec/mutter-x11-frames 2>/dev/null || true
+    elif [ -f "$GTK4_CSS" ] && grep -q "Luna Neo" "$GTK4_CSS"; then
+        rm -f "$GTK4_CSS"
+        pkill -HUP -f /usr/libexec/mutter-x11-frames 2>/dev/null || true
+    fi
+}
+
 install_themes() {
     python3 "$HERE/build.py" >/dev/null
     mkdir -p "$THEMES_DIR"
@@ -39,6 +53,7 @@ install_themes() {
         rm -rf "${THEMES_DIR:?}/$(basename "$dir")"
         cp -r "$dir" "$THEMES_DIR/"
     done
+    clean_legacy_gtk4_css
     echo "Installed $(variants | wc -l) variants into $THEMES_DIR"
 
     # Win11 icon theme by yeyushengfan258 (GPL-3.0). Both folders go side by side,
@@ -106,10 +121,10 @@ apply_variant() {
             printf 'ICON_THEME=%q\n' "$(gsettings get org.gnome.desktop.interface icon-theme)"
             printf 'AUTO_THEME_ENABLED=%q\n' "$(gsettings get $AUTO_THEME enabled 2>/dev/null || echo false)"
         } >"$BACKUP"
-        [ -f "$GTK4_CSS" ] && ! grep -q "Luna Neo" "$GTK4_CSS" && cp "$GTK4_CSS" "$STATE_DIR/gtk4-gtk.css.orig"
         echo "Saved current settings to $BACKUP"
     fi
 
+    clean_legacy_gtk4_css
     stop_auto_theme
 
     # libadwaita apps follow the colour scheme, not the GTK theme.
@@ -123,29 +138,21 @@ apply_variant() {
     gsettings set org.gnome.desktop.interface gtk-theme "$name"
     gsettings set org.gnome.shell.extensions.user-theme name "$name"
 
-    mkdir -p "$(dirname "$GTK4_CSS")"
-    printf '/* Luna Neo - managed by luna-neo.sh */\n@import url("file://%s/%s/gtk-4.0/libadwaita.css");\n' \
-        "$THEMES_DIR" "$name" >"$GTK4_CSS"
-
     dock_mode
-    echo "Applied $name. Restart open apps to see the new title bars."
+    echo "Applied $name."
 }
 
 revert() {
     [ -f "$BACKUP" ] || { echo "Nothing to revert."; exit 0; }
     # shellcheck disable=SC1090
     source "$BACKUP"
+    clean_legacy_gtk4_css
     gsettings set org.gnome.desktop.interface gtk-theme "$GTK_THEME"
     gsettings set org.gnome.shell.extensions.user-theme name "$SHELL_THEME"
     gsettings set org.gnome.desktop.interface color-scheme "$COLOR_SCHEME"
     gsettings set $TASKBAR panel-lengths "$PANEL_LENGTHS"
     gsettings set $TASKBAR panel-anchors "$PANEL_ANCHORS"
     [ -n "${ICON_THEME:-}" ] && gsettings set org.gnome.desktop.interface icon-theme "$ICON_THEME"
-    if [ -f "$STATE_DIR/gtk4-gtk.css.orig" ]; then
-        cp "$STATE_DIR/gtk4-gtk.css.orig" "$GTK4_CSS"
-    elif [ -f "$GTK4_CSS" ] && grep -q "Luna Neo" "$GTK4_CSS"; then
-        rm "$GTK4_CSS"
-    fi
     if [ "${AUTO_THEME_ENABLED:-false}" = true ]; then
         gsettings set $AUTO_THEME enabled true
         mkdir -p "$HOME/.config/autostart"

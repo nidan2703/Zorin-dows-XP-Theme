@@ -53,8 +53,6 @@ match, sets the taskbar to content-width, and turns off Zorin's automatic day/ni
 switching (which would otherwise replace Luna Neo). The first time you run it, your current
 settings are saved to `~/.config/luna-neo/`, and `revert` restores them.
 
-Apps that are already open keep their old look until you restart them.
-
 ## Customising
 
 All colours live in the `VARIANTS` table at the top of [`build.py`](build.py). Edit them,
@@ -72,8 +70,8 @@ then run `./luna-neo.sh install` again to rebuild and reinstall.
 - **The Start button can't show a "start" label**: the theme can only restyle what the
   Zorin Menu draws, and it only draws an icon.
 - **The Light, Auto and Dark buttons in Zorin Appearance** switch back to Zorin's own themes.
-  Use `./luna-neo.sh apply <Variant>` to change between light and dark instead. Picking a
-  theme in the **Other** tab there changes only that one setting, so apps may not fully follow.
+  Use `./luna-neo.sh apply <Variant>` (or the **Other** tab in Zorin Appearance) to switch
+  between Luna Neo variants instead.
 - **Picking a layout in Zorin Appearance** can reset the taskbar to full width. Run
   `./luna-neo.sh apply <Variant>` again to fix it.
 
