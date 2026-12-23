@@ -209,22 +209,25 @@ def vista_orb_svg(state="normal"):
 """
 
 
-# Vista Aero two-tone horizontal glass reflection overlay for the taskbar.
-VISTA_TASKBAR_SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="100" height="48" viewBox="0 0 100 48" preserveAspectRatio="none">
+# Vista Aero curved, shadowed glossy taskbar strip.
+# Width is narrow (8x48) so GNOME Shell's `background-size: contain; background-repeat: repeat;`
+# scales it to the exact taskbar height and tiles it smoothly across any panel width.
+VISTA_TASKBAR_SVG = """<svg xmlns="http://www.w3.org/2000/svg" width="8" height="48" viewBox="0 0 8 48" preserveAspectRatio="none">
   <defs>
-    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d8f0fa" stop-opacity="0.34"/>
-      <stop offset="1" stop-color="#8bb4c6" stop-opacity="0.12"/>
-    </linearGradient>
-    <linearGradient id="bot" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#020609" stop-opacity="0.52"/>
-      <stop offset="0.72" stop-color="#08141b" stop-opacity="0.36"/>
-      <stop offset="1" stop-color="#489eb8" stop-opacity="0.26"/>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b8594" stop-opacity="0.94"/>
+      <stop offset="3%" stop-color="#58717e" stop-opacity="0.93"/>
+      <stop offset="10%" stop-color="#3b515e" stop-opacity="0.92"/>
+      <stop offset="47%" stop-color="#273944" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#142027" stop-opacity="0.94"/>
+      <stop offset="85%" stop-color="#1b2c36" stop-opacity="0.93"/>
+      <stop offset="96%" stop-color="#14222b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0b141a" stop-opacity="0.96"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="100" height="1.2" fill="#ffffff" fill-opacity="0.42"/>
-  <rect x="0" y="1.2" width="100" height="21.8" fill="url(#top)"/>
-  <rect x="0" y="23" width="100" height="25" fill="url(#bot)"/>
+  <rect x="0" y="0" width="8" height="48" fill="url(#bar)"/>
+  <rect x="0" y="0" width="8" height="1" fill="#ffffff" fill-opacity="0.34"/>
+  <rect x="0" y="47" width="8" height="1" fill="#000000" fill-opacity="0.45"/>
 </svg>
 """
 
@@ -663,25 +666,28 @@ VISTA_SHELL_CSS = """/* Luna Neo {label} - GNOME Shell theme (Windows Vista Aero
 @import url("file://{zorin_shell}");
 
 /* ---- Vista Aero Glass Taskbar ------------------------------------------- */
-/* Zorin Taskbar copies #panel's rgba() onto its outer actor; the SVG adds
- * Vista's signature glossy upper/lower glass reflection split on top. */
+/* Zorin Taskbar copies #panel's rgba() onto its outer actor; the narrow SVG
+ * strip scales to any panel height via `contain` and tiles smoothly across
+ * the full width with `repeat`, giving the same curved, shadowed Aero gloss
+ * as the window title bars. */
 #panel {{
-  background-color: rgba(14, 24, 30, 0.80);
+  background-color: rgba(14, 22, 27, 0.88);
   color: #ffffff;
 }}
 
 .zorintaskbarPanel {{
   background-image: url("assets/vista-taskbar.svg");
-  background-size: 100% 100%;
+  background-size: contain;
+  background-repeat: repeat;
 }}
 
 .zorintaskbarPanel.dock {{
-  border: 1px solid rgba(175, 214, 230, 0.30);
+  border: 1px solid rgba(150, 192, 212, 0.32);
   box-shadow: none; /* the shell clips outer shadows to a square box */
 }}
 
 .zorintaskbarPanel #panel {{
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.42);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.34);
 }}
 
 #panel .panel-button,
@@ -767,7 +773,7 @@ VISTA_SHELL_CSS = """/* Luna Neo {label} - GNOME Shell theme (Windows Vista Aero
   border: 1px solid rgba(205, 235, 248, 0.36);
   background-color: rgba(14, 21, 26, 0.88);
   background-image: url("assets/vista-menu-bg.svg");
-  background-size: 100% 100%;
+  background-size: cover;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.34);
 }}
 
