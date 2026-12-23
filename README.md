@@ -1,19 +1,22 @@
 # Luna Neo
 
-An updated Windows XP look for **Zorin OS 18**: XP's glossy taskbar, green Start button,
-blue title bars and red close button, freshened up for a modern GNOME desktop.
+An updated Windows XP and Windows Vista Aero look for **Zorin OS 18**: XP's glossy taskbar,
+green Start button, blue title bars and red close button—plus Vista's smoked Aero glass taskbar,
+circular Start Orb and glass Start menu—freshened up for a modern GNOME desktop.
 
-- **7 colour variants**: the three XP shipped with (**Blue**, **Olive Green**, **Silver**)
-  plus the later official ones (**Royale**, **Royale Noir**, **Zune**, **Embedded**)
-- **A dark version of each** (`-Dark`), for 14 themes in total
+- **8 style variants**: the three XP shipped with (**Blue**, **Olive Green**, **Silver**),
+  the later official XP ones (**Royale**, **Royale Noir**, **Zune**, **Embedded**),
+  plus **Vista** (Windows Vista Aero glass)
+- **A dark version of each** (`-Dark`), for 16 themes in total
 - **A floating, content-width taskbar**: centred and only as wide as it needs to be, like
   the macOS dock, instead of running edge to edge
-- **An XP Start button** with the Zorin logo painted in the four Windows-flag colours
-- **The Zorin Menu keeps its layout** but gets XP colours: blue frame, white app column,
-  tinted places column and orange divider
-- **XP window controls**: square buttons with a white rim and bevel, and a red-orange close
-  button
-- **XP-style yellow tooltips** on the taskbar
+- **XP Start button / Vista Start Orb** with the Zorin logo painted in the four Windows-flag colours
+- **The Zorin Menu keeps its layout** with XP colours (blue frame, white app column,
+  tinted places column, orange divider) or Vista Aero glass (smoked dark glass frame,
+  framed app column, dark glass places column with white text and glossy session buttons)
+- **XP & Vista window controls**: square white-rimmed XP buttons with a red-orange close button,
+  or sleek rectangular Vista Aero glass buttons with cyan hover glow and a ruby-red glass close button
+- **XP-style yellow tooltips** (and pale Aero glass tooltips on Vista) on the taskbar
 - **Bundled Win11 icons** (see [Credits](#credits))
 
 ## Requirements
